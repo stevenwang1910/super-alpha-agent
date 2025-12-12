@@ -1,8 +1,9 @@
 import OpenAI from 'openai'
 
 export const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-  baseURL: process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1',
+  apiKey: process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY,
+  baseURL: process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
+  dangerouslyAllowBrowser: process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'development',
 })
 
 // AI 分析 Agent 信息
@@ -44,7 +45,7 @@ export async function analyzeAgent(rawData: {
 `
 
   try {
-    const model = process.env.OPENAI_MODEL || 'gpt-4-turbo-preview'
+    const model = process.env.OPENAI_MODEL || 'qwen/qwen-2.5-72b-instruct'
     const response = await openai.chat.completions.create({
       model,
       messages: [
@@ -108,7 +109,7 @@ Agent ${i + 1}: ${a.name}
 `
 
   try {
-    const model = process.env.OPENAI_MODEL || 'gpt-4-turbo-preview'
+    const model = process.env.OPENAI_MODEL || 'qwen/qwen-2.5-72b-instruct'
     const response = await openai.chat.completions.create({
       model,
       messages: [
