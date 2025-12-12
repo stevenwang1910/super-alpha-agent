@@ -11,7 +11,7 @@
 
 import { z } from 'zod'
 import { chromium, Browser, Page } from 'playwright'
-import { openai } from './openai'
+import { getOpenAI } from './openai'
 
 // ============================================================================
 // URL Validation (Task 10.1)
@@ -494,6 +494,7 @@ export async function analyzeWithAI(
   
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
+      const openai = getOpenAI()
       const model = process.env.OPENAI_MODEL || 'qwen/qwen-2.5-72b-instruct'
       
       const response = await openai.chat.completions.create(

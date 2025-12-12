@@ -1,9 +1,20 @@
 import OpenAI from 'openai'
 
-export const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-  baseURL: process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1',
-})
+// 延迟创建OpenAI实例，确保环境变量已加载
+let _openai: OpenAI | undefined
+
+export function getOpenAI(): OpenAI {
+  if (!_openai) {
+    if (!process.env.OPENAI_API_KEY) {
+      throw new Error('OPENAI_API_KEY environment variable is required')
+    }
+    _openai = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+      baseURL: process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1',
+    })
+  }
+  return _openai
+}
 
 // AI 分析 Agent 信息
 export async function analyzeAgent(rawData: {
@@ -44,6 +55,7 @@ export async function analyzeAgent(rawData: {
 `
 
   try {
+    const openai = getOpenAI()
     const model = process.env.OPENAI_MODEL || 'gpt-4-turbo-preview'
     const response = await openai.chat.completions.create({
       model,

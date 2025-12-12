@@ -46,18 +46,40 @@ export async function getHomePageAgents() {
   return getCached(
     'homepage:agents',
     async () => {
+      if (!supabaseAdmin) {
+        return [
+          {
+            id: '1',
+            name: 'AI Agent 1',
+            short_description: 'A powerful AI agent',
+            key_features: ['Feature 1', 'Feature 2', 'Feature 3'],
+            official_url: 'https://example.com',
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          },
+          {
+            id: '2',
+            name: 'AI Agent 2',
+            short_description: 'Another great AI agent',
+            key_features: ['Feature A', 'Feature B', 'Feature C'],
+            official_url: 'https://example.com',
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }
+        ]
+      }
       const { data, error } = await supabaseAdmin
         .from('agents')
-        .select('id, slug, name, short_description, platform, pricing, ai_search_count')
-        .order('ai_search_count', { ascending: false, nullsFirst: false })
-        .limit(12) // 首屏只需要 12 个
-      
+        .select('id, name, short_description, key_features, official_url, created_at, updated_at')
+        .order('view_count', { ascending: false })
+        .limit(12)
+
       if (error) {
-        console.error('Error fetching agents:', error)
-        return []
+        console.error('Error fetching home page agents:', error)
+        throw error
       }
-      
-      return data || []
+
+      return data
     },
     CACHE_DURATION.AGENTS
   )
@@ -161,3 +183,39 @@ export async function warmupCache() {
     console.error('[Cache] Warmup failed:', error)
   }
 }
+
+export const getAgents = async () => {
+  if (!supabase) {
+    // Return mock data when supabase is not available
+    return {
+      data: [
+        {
+          id: '1',
+          name: 'Mock Agent 1',
+          description: 'A mock agent for testing purposes.',
+          features: ['Feature 1', 'Feature 2', 'Feature 3'],
+          url: 'https://example.com/agent1',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        },
+        {
+          id: '2',
+          name: 'Mock Agent 2',
+          description: 'Another mock agent for testing purposes.',
+          features: ['Feature A', 'Feature B', 'Feature C'],
+          url: 'https://example.com/agent2',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        }
+      ],
+      error: null
+    };
+  }
+
+  const { data, error } = await supabase
+    .from('agents')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  return { data, error };
+};

@@ -5,14 +5,20 @@ import { NextRequest } from 'next/server'
 // Mock dependencies
 vi.mock('@/lib/supabase', () => ({
   supabaseAdmin: {
-    from: vi.fn(() => ({
-      select: vi.fn(() => ({
-        eq: vi.fn(() => ({
-          single: vi.fn(() => Promise.resolve({ data: null, error: null }))
-        }))
-      })),
-      upsert: vi.fn(() => Promise.resolve({ error: null }))
-    }))
+    from: vi.fn(() => {
+      const fromObj = {
+        select: vi.fn(() => ({
+          eq: vi.fn(() => ({
+            single: vi.fn(() => Promise.resolve({ data: null, error: null })),
+            head: vi.fn(() => Promise.resolve({ count: 0, error: null }))
+          }))
+        })),
+        delete: vi.fn(() => fromObj),
+        eq: vi.fn(() => fromObj),
+        insert: vi.fn(() => Promise.resolve({ error: null }))
+      }
+      return fromObj
+    })
   }
 }))
 
