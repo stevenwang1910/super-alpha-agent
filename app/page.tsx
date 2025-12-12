@@ -228,3 +228,43 @@ export default async function HomePage() {
     </div>
   )
 }
+
+// export default async function Home() {
+//   const { data: agents, error } = await getAgents();
+
+//   if (error) {
+//     return (
+//       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+//         <div className="bg-white rounded-lg shadow-lg p-6 max-w-md w-full">
+//           <h1 className="text-2xl font-bold text-red-500 mb-4">Error</h1>
+//           <p className="text-gray-700">{error.message}</p>
+//         </div>
+//       </div>
+//     );
+//   }
+
+//   return (
+//     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+//       <Header />
+//       <main className="container mx-auto px-4 py-8">
+//         <section className="mb-12 text-center">
+//           <h1 className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 mb-4">
+//             AI Agent Showcase
+//           </h1>
+//           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+//             Discover and compare the best AI agents from around the web
+//           </p>
+//         </section>
+
+//         <section>
+//           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+//             {agents?.map((agent) => (
+//               <AgentCard key={agent.id} agent={agent} />
+//             ))}
+//           </div>
+//         </section>
+//       </main>
+//       <Footer />
+//     </div>
+//   );
+// }
